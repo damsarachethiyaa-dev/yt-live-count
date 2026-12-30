@@ -1,0 +1,11 @@
+*.exe
+*.g.resources
+app/icon.ico
+app/fonts/Anurati.otf
+dist/
+previous/
+settings-backup/
+position.json
+ytcount.ps1
+startup-on.ps1
+*.log

@@ -1,0 +1,7 @@
+using System; namespace YTCount { static class T { static int Main(){ int bad=0; string id="UClwfuO6WXFpULZnGl_MIN2Q";
+ var t=new[]{ "@xCinzel","@xCinzel", "xCinzel","@xCinzel", "  @xCinzel ","@xCinzel", "https://www.youtube.com/@xCinzel","@xCinzel", "youtube.com/@xCinzel/live?hl=en","@xCinzel", "https://m.youtube.com/@xCinzel?si=abc","@xCinzel",
+ "https://www.youtube.com/channel/"+id,"channel/"+id, id,"channel/"+id, "https://studio.youtube.com/channel/"+id+"/videos","channel/"+id, "https://www.youtube.com/c/LofiGirl/featured","c/LofiGirl", "youtube.com/user/PewDiePie","user/PewDiePie", "https://www.youtube.com/@%E0%B7%83%E0%B7%84","@\u0DC3\u0DC4", "@\u0DC3\u0DD2\u0D82","@\u0DC3\u0DD2\u0D82",
+ "https://www.youtube.com/watch?v=4t4AQ15yj1M",null, "https://youtu.be/4t4AQ15yj1M",null, "https://twitch.tv/x",null, "",null, "   ",null, "@",null, "two words",null, "youtube.com/channel/short",null, "youtube.com/",null, "@a\"b",null };
+ for(int i=0;i<t.Length;i+=2){ var g=Channel.Parse(t[i]); if(g!=t[i+1]){bad++; Console.WriteLine("FAIL "+t[i]+" -> "+g);} }
+ Console.WriteLine(t.Length/2+" parse cases, "+bad+" wrong"); Console.WriteLine(Channel.Address("@\u0DC3\u0DC4")+" "+Channel.Address("channel/"+id)+" "+Channel.Address("c/LofiGirl"));
+ foreach(var c in new[]{"@xCinzel","channel/"+id,"c/LofiGirl","@LofiGirl","@thisdoesnotexist_qq918"}) Console.WriteLine(c+" -> "+(Channel.Check(c).Result??"found")); return bad; } } }
